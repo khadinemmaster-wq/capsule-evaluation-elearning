@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Évaluer en e-learning – Capsule interactive</title>
+  <meta name="description" content="Capsule thématique interactive : l'évaluation en e-learning, de la mesure à l'innovation. Module E-Évaluation et Innovation Pédagogique.">
+  <meta name="theme-color" content="#070b1f">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#video">Aller au contenu</a>
+
+  <!-- Barre de progression -->
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- Fond décoratif -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg-glow g1"></div>
+    <div class="bg-glow g2"></div>
+    <div class="bg-glow g3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- En-tête -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="#intro" class="brand" aria-label="Retour à l'accueil">
+        <span class="brand-logo"><img src="assets/logo.png" alt="Université Mohammed V de Rabat – Faculté des Sciences de l'Éducation" width="270" height="148"></span>
+        <span class="brand-text">E-Évaluation<small>Capsule thématique</small></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Sections de la capsule">
+        <a href="#intro" data-nav>Accueil</a>
+        <a href="#video" data-nav>Vidéo</a>
+        <a href="#carte" data-nav>Carte mentale</a>
+        <a href="#dimensions" data-nav>Dimensions</a>
+        <a href="#quiz" data-nav>Quiz</a>
+        <a href="#conclusion" data-nav>Conclusion</a>
+      </nav>
+      <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Navigation latérale par points -->
+  <nav class="dots" aria-label="Navigation rapide">
+    <a href="#intro" data-label="Accueil"></a>
+    <a href="#video" data-label="Vidéo"></a>
+    <a href="#carte" data-label="Carte mentale"></a>
+    <a href="#dimensions" data-label="Dimensions"></a>
+    <a href="#quiz" data-label="Quiz"></a>
+    <a href="#conclusion" data-label="Conclusion"></a>
+  </nav>
+
+  <main>
+    <!-- ============ SECTION 1 : INTRODUCTION ============ -->
+    <section class="intro" id="intro" aria-labelledby="introTitle">
+      <canvas class="particles" id="particles" aria-hidden="true"></canvas>
+      <div class="wrap intro-grid">
+        <div class="intro-text">
+          <p class="kicker" data-reveal><span class="pulse"></span>Module E-Évaluation et Innovation Pédagogique</p>
+          <h1 class="intro-title" id="introTitle" data-split>Évaluer en e-learning</h1>
+          <p class="intro-sub" data-reveal style="--d:.5s">L'évaluation en e-learning : <em>de la mesure à l'innovation</em></p>
+          <p class="intro-hook" data-reveal style="--d:.7s">Quand le numérique se met au service de l'alignement pédagogique, évaluer devient une occasion d'apprendre.</p>
+          <div class="intro-actions" data-reveal style="--d:.9s">
+            <a href="#video" class="btn btn-primary">
+              Découvrir l'expérience
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </a>
+            <span class="intro-meta">6 étapes · ≈ 10 min</span>
+          </div>
+        </div>
+
+        <!-- Animation : évaluation traditionnelle → numérique -->
+        <div class="morph" id="morph" data-reveal style="--d:.4s" aria-label="Animation : la copie papier corrigée se transforme en interface d'évaluation numérique" role="img">
+          <div class="morph-stage">
+            <div class="paper">
+              <div class="paper-head"><span>Examen final</span><b>12/20</b></div>
+              <i></i><i></i><i class="short"></i><i></i><i class="short"></i><i></i>
+              <span class="red-mark m1"></span>
+              <span class="red-mark m2"></span>
+              <span class="red-circle"></span>
+            </div>
+
+            <div class="digital">
+              <div class="d-top"><span class="d-dot"></span><span class="d-dot"></span><span class="d-dot"></span><span class="d-title">Tableau de bord</span></div>
+              <div class="d-body">
+                <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" class="ring-bg"/><circle cx="18" cy="18" r="15.9" class="ring-fg"/></svg><b>85%</b></div>
+                <div class="bars"><span style="--h:40%"></span><span style="--h:62%"></span><span style="--h:55%"></span><span style="--h:78%"></span><span style="--h:90%"></span></div>
+              </div>
+              <div class="d-feedback"><span class="check">✓</span>Rétroaction immédiate et personnalisée</div>
+              <svg class="d-curve" viewBox="0 0 200 50" preserveAspectRatio="none"><path d="M0 45 C40 40 60 30 90 28 S150 12 200 4"/></svg>
+            </div>
+
+            <div class="shards" id="shards"></div>
+          </div>
+          <div class="morph-label">
+            <span class="lbl-a">Évaluation traditionnelle</span>
+            <svg viewBox="0 0 40 12" aria-hidden="true"><path d="M0 6h36M30 1l6 5-6 5"/></svg>
+            <span class="lbl-b">Évaluation numérique</span>
+          </div>
+        </div>
+      </div>
+      <a href="#video" class="scroll-cue" aria-label="Défiler vers la vidéo"><span></span></a>
+    </section>
+
+    <!-- ============ SECTION 2 : VIDÉO ============ -->
+    <section class="section" id="video" aria-labelledby="videoTitle">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <span class="sec-num">01 <i>/ 06</i></span>
+          <h2 id="videoTitle">Vidéo introductive</h2>
+          <p>Avant d'explorer les notions, plongez dans le sujet : cette courte vidéo pose le décor de l'évaluation en e-learning, de ses promesses à ses défis.</p>
+        </header>
+
+        <div class="player" id="player" data-reveal>
+          <video id="introVideo" preload="metadata" playsinline
+                 aria-label="Vidéo introductive : évaluer en e-learning">
+            <source src="assets/video-capsule.mp4#t=5" type="video/mp4">
+            Votre navigateur ne prend pas en charge la lecture de vidéos HTML5.
+          </video>
+          <button class="player-cover" id="playCover" aria-label="Lire la vidéo introductive">
+            <span class="play-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="play-label">Lancer la vidéo <small id="videoDuration">≈ 2 min</small></span>
+          </button>
+        </div>
+        <p class="player-status" id="videoStatus" aria-live="polite"></p>
+
+        <nav class="chapters" aria-label="Chapitres de la vidéo" data-reveal>
+          <button data-t="0" style="--c:var(--cyan)"><b>0:00</b>Introduction</button>
+          <button data-t="17.1" style="--c:var(--d1)"><b>0:17</b>Définition</button>
+          <button data-t="36.6" style="--c:var(--d2)"><b>0:36</b>Valeur ajoutée</button>
+          <button data-t="53.35" style="--c:var(--d3)"><b>0:53</b>Craintes</button>
+          <button data-t="57.9" style="--c:var(--d4)"><b>0:57</b>Risques</button>
+          <button data-t="75.6" style="--c:var(--d5)"><b>1:15</b>Méthodes TIC</button>
+          <button data-t="93.35" style="--c:var(--d6)"><b>1:33</b>Bonnes pratiques</button>
+          <button data-t="111.8" style="--c:var(--d7)"><b>1:51</b>Conclusion</button>
+          <button data-t="129.9" style="--c:var(--violet-2)"><b>2:09</b>Synthèse</button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 3 : CARTE MENTALE ============ -->
+    <section class="section" id="carte" aria-labelledby="carteTitle">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <span class="sec-num">02 <i>/ 06</i></span>
+          <h2 id="carteTitle">Exploration de la carte mentale</h2>
+          <p>L'évaluation en e-learning analysée sous sept angles, de la définition à ce qu'il faut retenir. Zoomez, déplacez-vous, passez en plein écran.</p>
+        </header>
+
+        <div class="viewer" id="viewer" data-reveal>
+          <div class="viewer-canvas" id="viewerCanvas" tabindex="0" aria-label="Carte mentale. Utilisez + et − pour zoomer, les flèches pour vous déplacer, 0 pour réinitialiser.">
+            <img id="mapImg" src="assets/carte-mentale.png" alt="Carte mentale de l'atelier formatif 01 : l'évaluation en e-learning, organisée en sept branches – Définition, Valeur ajoutée, Craintes, Risques, Méthodes intégrant les TIC, Bonnes pratiques TIC, Conclusion : quoi retenir ?" draggable="false">
+          </div>
+          <div class="viewer-tools" role="toolbar" aria-label="Outils de la carte">
+            <button data-zoom="in" aria-label="Zoomer"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button data-zoom="out" aria-label="Dézoomer"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+            <span class="zoom-level" id="zoomLevel">100%</span>
+            <button data-zoom="reset" aria-label="Réinitialiser la vue"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button>
+            <button data-zoom="full" aria-label="Plein écran" id="fullBtn"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          </div>
+          <p class="viewer-hint" id="viewerHint">Ctrl + molette, pincement ou double-clic pour zoomer · glisser pour se déplacer</p>
+        </div>
+
+        <!-- Transition vers les 7 dimensions -->
+        <div class="bridge" id="bridge" aria-hidden="true">
+          <p class="bridge-text">Sept branches, sept dimensions à explorer</p>
+          <div class="bridge-dots">
+            <span style="--c:var(--d1);--i:0"></span><span style="--c:var(--d2);--i:1"></span><span style="--c:var(--d3);--i:2"></span><span style="--c:var(--d4);--i:3"></span><span style="--c:var(--d5);--i:4"></span><span style="--c:var(--d6);--i:5"></span><span style="--c:var(--d7);--i:6"></span>
+          </div>
+          <div class="bridge-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 4 : 7 DIMENSIONS ============ -->
+    <section class="section" id="dimensions" aria-labelledby="dimTitle">
+      <div class="wrap">
+        <header class="sec-head" data-reveal>
+          <span class="sec-num">03 <i>/ 06</i></span>
+          <h2 id="dimTitle">Les sept dimensions de l'évaluation en <span class="nowrap">e-learning</span></h2>
+          <p>Sélectionnez une dimension sur l'orbite (ou utilisez les flèches du clavier) pour en découvrir le contenu.</p>
+        </header>
+
+        <div class="dim-layout" data-reveal>
+          <div class="orbit" id="orbit" role="tablist" aria-label="Dimensions">
+            <div class="orbit-ring r1"></div>
+            <div class="orbit-ring r2"></div>
+            <div class="orbit-core">
+              <span>L'évaluation<br>en e-learning</span>
+              <small id="exploredCount">0 / 7 explorées</small>
+            </div>
+            <!-- nœuds générés par script.js -->
+          </div>
+
+          <article class="dim-panel" id="dimPanel" role="tabpanel" aria-live="polite">
+            <!-- contenu généré par script.js -->
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 5 : QUIZ ============ -->
+    <section class="section" id="quiz" aria-labelledby="quizTitle">
+      <div class="wrap narrow">
+        <header class="sec-head center" data-reveal>
+          <span class="sec-num">04 <i>/ 06</i></span>
+          <h2 id="quizTitle">À vous de jouer</h2>
+          <p>Cinq questions pour vérifier votre compréhension des notions de la capsule. Choisissez une réponse, validez, puis lisez le feedback.</p>
+        </header>
+
+        <div class="quiz glass" id="quizBox" data-reveal>
+          <div class="quiz-head">
+            <span id="qCount">Question 1 / 5</span>
+            <div class="quiz-steps" id="qSteps" aria-hidden="true"></div>
+          </div>
+          <div id="qStage">
+            <p class="q-tag" id="qTag"></p>
+            <h3 class="q-text" id="qText"></h3>
+            <div class="q-options" id="qOptions" role="radiogroup" aria-labelledby="qText"></div>
+            <div class="q-feedback" id="qFeedback" aria-live="polite" hidden></div>
+            <div class="q-actions">
+              <button class="btn btn-primary" id="qValidate" disabled>Valider</button>
+              <button class="btn btn-primary" id="qNext" hidden>Question suivante</button>
+            </div>
+          </div>
+          <div class="q-result" id="qResult" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 6 : CONCLUSION ============ -->
+    <section class="section conclusion" id="conclusion" aria-labelledby="conclTitle">
+      <canvas class="aurora" id="aurora" aria-hidden="true"></canvas>
+      <div class="wrap narrow center">
+        <header class="sec-head center" data-reveal>
+          <span class="sec-num">05 <i>/ 06</i></span>
+          <h2 id="conclTitle">Conclusion et ouverture</h2>
+        </header>
+
+        <blockquote class="quote" id="quote">
+          <p data-words>L'évaluation en e-learning ne consiste pas simplement à numériser les méthodes traditionnelles : elle permet de <mark>repenser les pratiques évaluatives</mark> pour les rendre plus <mark>interactives</mark>, plus <mark>flexibles</mark> et davantage <mark>centrées sur l'apprentissage</mark>.</p>
+        </blockquote>
+
+        <div class="pillars" data-reveal>
+          <span>Aligner</span><i></i><span>Varier</span><i></i><span>Rétroagir</span>
+        </div>
+
+        <div class="finale" id="finale">
+          <span class="sec-num">06 <i>/ 06</i></span>
+          <p class="finale-text">La technologie sert la pédagogie,<br><strong>jamais l'inverse.</strong></p>
+          <span class="finale-orb" aria-hidden="true"></span>
+        </div>
+
+        <a href="#intro" class="btn btn-ghost restart" data-reveal>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>
+          Revivre l'expérience
+        </a>
+      </div>
+    </section>
+    <!-- ============ ÉQUIPE (tableau Miro : « Rôles du groupe » et « Outils utilisés ») ============ -->
+    <section class="section team" id="equipe" aria-labelledby="teamTitle">
+      <div class="wrap">
+        <header class="sec-head center" data-reveal>
+          <span class="sec-num">Groupe EdTechCreators</span>
+          <h2 id="teamTitle">Rôles du groupe</h2>
+        </header>
+        <ul class="team-grid">
+          <li class="team-card" data-reveal style="--c:var(--d1)">
+            <span class="team-role">Initiateur &amp; Connecteur</span>
+            <p>Lance le travail, coordonne l'équipe et relie les idées des membres.</p>
+            <strong class="team-name">Khadija NEMMALE</strong>
+          </li>
+          <li class="team-card" data-reveal style="--c:var(--d2);--d:.1s">
+            <span class="team-role">Défricheur &amp; Récolteur</span>
+            <p>Recherche les sources, collecte et organise les informations utiles.</p>
+            <strong class="team-name">Mariam TOUHS</strong>
+          </li>
+          <li class="team-card" data-reveal style="--c:var(--d5);--d:.2s">
+            <span class="team-role">Provocateur</span>
+            <p>Questionne, challenge les idées et stimule l'esprit critique du groupe.</p>
+            <strong class="team-name">Zineb NAJEM</strong>
+          </li>
+          <li class="team-card" data-reveal style="--c:var(--d7);--d:.3s">
+            <span class="team-role">Conciliateur &amp; Contrôleur qualité</span>
+            <p>Harmonise les points de vue, vérifie la cohérence et le respect des consignes.</p>
+            <strong class="team-name">Hanane CHIBI</strong>
+          </li>
+        </ul>
+        <div class="tools" data-reveal>
+          <span class="tools-label">Outils utilisés</span>
+          <span class="tool">Miro</span><span class="tool">Vids</span><span class="tool">Claude</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="brand-logo"><img src="assets/logo.png" alt="" width="270" height="148" loading="lazy"></span>
+      <div>
+        <p><strong>Atelier formatif 01 – L'évaluation en e-learning</strong></p>
+        <p>Master ITPI : Ingénierie Techno-Pédagogique et Innovation · Module E-Évaluation et Innovation Pédagogique · Pr. Abdelaziz Boumahdi</p>
+        <p>Faculté des Sciences de l'Éducation – Université Mohammed V de Rabat</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bouton retour en haut -->
+  <a href="#intro" class="to-top" id="toTop" aria-label="Revenir au début">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
